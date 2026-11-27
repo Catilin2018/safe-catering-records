@@ -67,14 +67,15 @@ const CustomViews = {
                     const wrap = h('div', 'temp-input-wrap');
                     wrap.appendChild(h('span', 'temp-label', pair[0]));
                     const input = h('input', 'temp-input');
-                    input.type = 'number';
+                    input.type = 'text';
                     input.inputMode = 'decimal';
+                    input.autocomplete = 'off';
                     input.placeholder = '°C';
                     input.value = row[pair[1]];
                     input.addEventListener('input', () => {
                         row[pair[1]] = input.value;
                     });
-                    wrap.appendChild(input);
+                    wrap.appendChild(withSignToggle(input));
                     inputs.appendChild(wrap);
                 });
                 rowEl.appendChild(inputs);

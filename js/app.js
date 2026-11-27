@@ -24,6 +24,36 @@ function h(tag, cls, children) {
     return node;
 }
 
+/* ---------------- numeric input with sign toggle ----------------
+   iOS numeric keypads have no minus key, so negative temperatures
+   cannot be typed. Every number field gets a ± button instead. */
+
+function withSignToggle(input) {
+    const wrap = h('div', 'num-field');
+    const toggle = h('button', 'num-toggle', '±');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-label', 'Toggle negative value');
+    toggle.addEventListener('click', () => {
+        let v = String(input.value || '').trim();
+        if (v.startsWith('-')) {
+            v = v.slice(1);
+        } else {
+            v = '-' + v;
+        }
+        input.value = v;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        try {
+            input.focus({ preventScroll: true });
+            input.setSelectionRange(v.length, v.length);
+        } catch (error) {
+            input.focus();
+        }
+    });
+    wrap.appendChild(toggle);
+    wrap.appendChild(input);
+    return wrap;
+}
+
 /* ---------------- toast & modal ---------------- */
 
 let toastTimer = null;
@@ -399,9 +429,10 @@ function recordEditor(moduleKey, item) {
 
             if (field.type === 'text' || field.type === 'number') {
                 const input = h('input', 'field-input');
-                input.type = field.type === 'number' ? 'number' : 'text';
+                input.type = 'text';
                 if (field.type === 'number') {
                     input.inputMode = 'decimal';
+                    input.autocomplete = 'off';
                 }
                 input.placeholder = field.placeholder || '';
                 if (field.maxlength) {
@@ -411,7 +442,11 @@ function recordEditor(moduleKey, item) {
                 input.addEventListener('input', () => {
                     values[field.k] = input.value;
                 });
-                group.appendChild(input);
+                if (field.type === 'number') {
+                    group.appendChild(withSignToggle(input));
+                } else {
+                    group.appendChild(input);
+                }
             } else if (field.type === 'textarea') {
                 const area = h('textarea', 'field-textarea');
                 area.placeholder = field.placeholder || '';

@@ -418,6 +418,49 @@ select.field-input {
     font-size: 12px;
 }
 
+/* Number input with ± sign toggle (iOS numeric keypad has no minus key) */
+.num-field {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+    width: 100%;
+}
+
+.num-field > input {
+    flex: 1;
+    min-width: 0;
+}
+
+.num-toggle {
+    flex: 0 0 auto;
+    min-width: 46px;
+    min-height: 46px;
+    margin-top: 8px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #eef2f7;
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.num-toggle:active {
+    background: var(--blue);
+    color: #ffffff;
+    border-color: var(--blue);
+}
+
+.temp-input-wrap .num-field {
+    width: auto;
+}
+
+.temp-input-wrap .num-toggle {
+    margin-top: 0;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 10px;
+}
+
 /* Yes/No segmented */
 .seg {
     margin-top: 8px;
